@@ -1,59 +1,86 @@
+Update the scope exclusions for the MDBGTW functional documentation.
+Complete this scope update before doing further source analysis.
 
-Update the scope of the MDBGTW functional documentation.
+Read these files under docs/mdbgtw-spec-control/:
+- DOCUMENTATION_CONTRACT.md
+- STATE.md
+- projects.csv and files.csv
+- exclusions.csv
+- The latest relevant BATCH_LOG.md entries
 
-This instruction overrides the earlier requirement to document
-every project.
+This explicit user scope change overrides the previous requirement
+to document every project.
 
-EXCLUDE projects whose names match either condition,
-using case-insensitive matching:
+EXCLUSION RULES
+Exclude a project if its name matches ANY condition below.
+Use case-insensitive matching:
 
-1. Starts with Loris.MDBGateway.Misc
-   OR starts with Loris.MDBGTW.Misc
+1. Starts with "Loris.MDBGateway.Misc"
+   OR starts with "Loris.MDBGTW.Misc".
+2. Contains "Test" anywhere.
+3. Contains "Mock" anywhere.
 
-2. Contains "Test" anywhere in the project name.
+This includes UI.Test, UI.UnitTest, UnitTest, TestAPI,
+TestRunner projects, mock projects and all matching Misc projects.
 
-Examples covered:
-- Loris.MDBGateway.Misc.*
-- Loris.MDBGateway.Test
-- Loris.MDBGateway.TestAPI
-- Loris.MDBGateway.Tests2
-- Loris.MDBGateway.TestRunner.Web
-- Loris.MDBGateway.TestRunner.Web.Tests
-- Loris.MDBGateway.UI.Test
-- Loris.MDBGateway.UI.UnitTest
-- Loris.MDBGateway.Mock.TestKafkaConsumer1
-- Loris.MDBGateway.Mock.TestKafkaPublisher
-- UnitTest
+Match project names, not arbitrary filenames, folders or business
+terms within an otherwise included project. Exclude all files
+belonging solely to matching projects.
 
-Apply these rules to project names, not arbitrary filenames or
-business terms occurring inside an included project.
+REQUIRED ACTIONS
+1. Identify and list every matching project using the actual
+   project inventory and project definitions.
 
-ACTIONS:
-1. Read the documentation contract, STATE.md and current registers.
-2. List all matching projects and record them as explicitly
-   excluded by user scope decision.
-3. Update the documentation contract, projects/files registers,
-   exclusions register, STATE.md and remaining-work roadmap.
-4. Remove excluded-project work from the upcoming batch queue.
-5. Recompute coverage using the remaining in-scope projects/files.
-   Report original totals, excluded totals and new in-scope totals
-   separately. Do not mark excluded files as reviewed.
-6. Preserve previous evidence and review history. Archive any
-   standalone documentation solely about excluded projects and
-   remove it from business navigation and publication inputs.
-7. Retain business behaviour belonging to included projects.
-   If it depends on an excluded project, document that dependency
-   as a scope boundary without deeply reviewing the excluded code.
-8. Update BATCH_LOG.md with the scope change and save a new
-   checkpoint/resume message.
+2. Record each exclusion as:
+   "Excluded by explicit user scope decision: Misc/Test/Mock."
 
-Do not delete project folders, edit the solution, change application
-code, or execute applications/jobs/tests.
+3. Update DOCUMENTATION_CONTRACT.md, projects.csv, files.csv,
+   exclusions.csv and affected behaviour/entry-point records.
+   Preserve existing IDs, evidence and review history.
+   Mark excluded records as out of scope, not reviewed or complete.
 
-Finish with:
-- Exact projects excluded.
-- Revised review counts.
-- Remaining projects/work areas.
-- Next queued batch.
+4. Remove excluded-project tasks from all pending work, including
+   BAT-013 and subsequent queued batches.
 
-Do not start another analysis batch until this scope update is saved.
+5. Preserve completed work. Archive standalone chapters or sections
+   solely describing excluded projects, and remove them from the
+   business navigation and consolidated-publication inputs.
+
+6. Retain business behaviour belonging to included projects.
+   Where an included process depends on an excluded project,
+   describe the visible dependency and scope boundary.
+   Do not deeply review the excluded implementation.
+   Do not exclude a shared file still used by an included project
+   merely because an excluded project also uses it.
+
+7. Recompute coverage from the updated registers. Report separately:
+   - Original project/file totals.
+   - Excluded project/file totals.
+   - Remaining in-scope totals.
+   - In-scope reviewed, partial, unreviewed and blocked counts.
+   Keep unresolved external facts and business validation separate.
+
+8. Rebuild the remaining-work roadmap and BAT-013 scope.
+   If BAT-013 has no in-scope work remaining, record it as removed
+   by the scope change and identify the next in-scope batch.
+   Preserve existing batch IDs and history.
+
+9. Update STATE.md, BATCH_LOG.md and relevant review notes.
+   Run the existing documentation consistency checks.
+   Save the exact next action and a revised ready-to-paste
+   resume message that preserves these exclusions.
+
+RESTRICTIONS
+Do not delete project folders, remove projects from the solution,
+change application code/configuration, execute applications/jobs/
+integration tests, commit or push.
+
+Do not start BAT-013 or another source-analysis batch during this run.
+
+Finish by reporting:
+- Exact project names excluded.
+- Revised coverage counts.
+- Remaining in-scope work areas.
+- The next batch and its revised scope.
+- Files changed and checks performed.
+- The ready-to-paste continuation message.
